@@ -1,28 +1,20 @@
 
 import useSWR from "swr"
-// const fetcher = async (...args) =>{
-//         const res = await fetch(...args)
-//         const data = await res.json()
-//         return data
-// }
+
 const fetcher = async (...args) =>{
     const res =  await fetch(...args)
     const data =  await res.json()
     return data
 }
-export default function Axios() {
 
-//   const {data, error} = useSWR(`https://jsonplaceholder.typicode.com/posts`, fetcher, {
-//     suspense:true
-//   })                                                           
-  
-//   if(error) {
-//     return <h1> there was error !</h1>
-//   }
+export default function Axios() {
 
 const {data} = useSWR(`https://jsonplaceholder.typicode.com/posts`, fetcher, {
     suspense:true
 })
+  if(error) {
+    return <h1> there was error !</h1>
+  }
 
   console.log(data)
   return (
